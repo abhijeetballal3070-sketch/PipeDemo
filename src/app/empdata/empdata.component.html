@@ -1,0 +1,41 @@
+<table border="1" class="table table-striped table-bordered">
+  <tr>
+    <th>Id</th>
+    <th>Name</th>
+    <th>DOJ</th>
+    <th>Salary</th>
+    <th>Gender</th>
+  </tr>
+
+  @for ( e of employee; track e.id) {
+    <tr>
+      <td>{{ e.id }}</td>
+      <td>{{ e.name|titlecase}}</td>
+      <td>{{ e.DOJ|date }}</td>
+      <td>{{ e.salary }}</td>
+      <td>{{ e.gender }}</td>
+    </tr>
+  }
+</table>
+
+<h1>Custom Pipe Demo</h1>
+
+<table border="1" class="table table-striped table-bordered">
+  <tr>
+    <th>Id</th>
+    <th>Name</th>
+    <th>DOJ</th>
+    <th>Salary</th>
+    <th>Gender</th>
+  </tr>
+
+  @for ( e of employee; track e.id) {
+    <tr>
+      <td>{{ e.id }}</td>
+      <td>{{ e.name|mypipe:e.gender|titlecase}}</td>
+      <td>{{ e.DOJ|date }}</td>
+      <td>{{ e.salary|currency:'INR' }}</td>
+      <td>{{ e.gender}}</td>
+    </tr>
+  }
+</table>
